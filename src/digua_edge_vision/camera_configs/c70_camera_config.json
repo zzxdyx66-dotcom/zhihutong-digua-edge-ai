@@ -1,0 +1,80 @@
+{
+  "camera_model": "WHEELTEC C70",
+  "vendor": "WHEELTEC",
+  "config_version": "1.0",
+  "source": {
+    "package_path": "D:\\杂\\WHEELTEC C100 C70产品资料V1.1_20240829",
+    "intrinsics_file": "D:\\杂\\WHEELTEC C100 C70产品资料V1.1_20240829\\2.相机标定、内参获取与畸变矫正\\相机内参.txt",
+    "sensor_datasheet_hint": "JX-H62_Ver-0.3_数据手册_晶相光电SOI.pdf"
+  },
+  "capture": {
+    "interface": "USB2.0",
+    "supported_output_formats": [
+      "YUY",
+      "MJPEG"
+    ],
+    "calibration_resolution": {
+      "width": 640,
+      "height": 480
+    }
+  },
+  "runtime_defaults": {
+    "camera_id": 0,
+    "resolution": {
+      "width": 640,
+      "height": 480
+    },
+    "fps": 30,
+    "fourcc": "MJPG",
+    "decode_width": 640,
+    "decode_interval": 0.08,
+    "reopen_threshold": 10,
+    "cooldown": 2.0
+  },
+  "detector": {
+    "preferred_backend": "wechat_qrcode",
+    "model_dir": "../camera_models/wechat_qrcode",
+    "model_files": {
+      "detect_prototxt": "detect_2021nov.prototxt",
+      "detect_model": "detect_2021nov.caffemodel",
+      "sr_prototxt": "sr_2021nov.prototxt",
+      "sr_model": "sr_2021nov.caffemodel"
+    }
+  },
+  "intrinsics": {
+    "resolution": {
+      "width": 640,
+      "height": 480
+    },
+    "camera_matrix": [
+      [
+        573.494450759373,
+        0.0,
+        270.3345994653318
+      ],
+      [
+        0.0,
+        572.6847837899596,
+        187.4165317180867
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "fx": 573.494450759373,
+    "fy": 572.6847837899596,
+    "cx": 270.3345994653318,
+    "cy": 187.4165317180867,
+    "distortion_coefficients": null
+  },
+  "notes": [
+    "This config is dedicated to the WHEELTEC C70 camera.",
+    "The vendor states these intrinsics are approximate values only.",
+    "For accurate positioning, calibration should be performed on the actual camera.",
+    "No distortion coefficients were provided in the extracted text documents.",
+    "Runtime defaults are set to the C70 calibration resolution so task scripts can boot with this config directly.",
+    "The preferred QR backend is OpenCV's official WeChatQRCode with QRCodeDetector as fallback."
+  ]
+}

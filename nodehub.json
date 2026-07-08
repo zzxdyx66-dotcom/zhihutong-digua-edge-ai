@@ -1,0 +1,25 @@
+{
+  "name": "zhihutong-digua-edge-ai",
+  "display_name": "智护通地瓜派边缘视觉节点",
+  "version": "1.0.0",
+  "description": "面向智慧输液监控场景，地瓜派作为边缘AI节点负责本地二维码识别、床位/患者绑定、视觉事件记录与上传；STM32、RT-Thread 和云平台代码作为采集、控制与联动辅助。",
+  "entry": "src/digua_edge_vision/host/qr_camera_viewer.py",
+  "runtime": "python>=3.8",
+  "requirements": "requirements.txt",
+  "hardware": [
+    "Digua X5",
+    "USB camera or WHEELTEC C70"
+  ],
+  "main_modules": [
+    "src/digua_edge_vision",
+    "src/embedded_app",
+    "src/board_drivers",
+    "src/stm32_cubemx",
+    "third_party/rt-thread"
+  ],
+  "run": [
+    "pip install -r requirements.txt",
+    "python src/digua_edge_vision/host/qr_camera_viewer.py --headless"
+  ],
+  "license": "Competition source package; see original third-party licenses."
+}
